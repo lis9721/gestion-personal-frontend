@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { personaService } from '../../services/personaService';
-import { Page, H } from '../../components/Layout';
-import Msg from '../../components/Msg';
-import Field from '../../components/Field';
-import Btn from '../../components/Btn';
+import { Page, H } from '../../../components/Layout';
+import Msg from '../../../components/Msg';
+import Field from '../../../components/Field';
+import Btn from '../../../components/Btn';
 
 const desde = (p) => ({
   primerNombre: p?.primerNombre || '', segundoNombre: p?.segundoNombre || '',

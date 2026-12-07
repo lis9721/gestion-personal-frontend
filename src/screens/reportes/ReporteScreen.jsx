@@ -2,9 +2,9 @@ import { useState } from 'react';
 import { Platform } from 'react-native';
 import { reporteService } from '../../services/reporteService';
 import { useRun } from '../../hooks/useRun';
-import { Page, H, T } from '../../components/Layout';
-import Msg from '../../components/Msg';
-import Btn from '../../components/Btn';
+import { Page, H, T } from '../../../components/Layout';
+import Msg from '../../../components/Msg';
+import Btn from '../../../components/Btn';
 
 export default function ReporteScreen() {
   const [err, run] = useRun();

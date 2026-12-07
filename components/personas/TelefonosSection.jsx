@@ -4,7 +4,7 @@ import Btn from '../Btn';
 import Field from '../Field';
 import Chip from '../Chip';
 import { T, Row } from '../Layout';
-import { telefonoService } from '../../services/telefonoService';
+import { telefonoService } from '../../src/services/telefonoService';
 
 const TIPOS = ['Celular', 'Fijo', 'Trabajo', 'Otro'];
 

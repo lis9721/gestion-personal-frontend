@@ -4,7 +4,7 @@ import Btn from '../Btn';
 import Field from '../Field';
 import Chip from '../Chip';
 import { T, Row } from '../Layout';
-import { perfilService } from '../../services/perfilService';
+import { perfilService } from '../../src/services/perfilService';
 
 export default function PerfilesSection({ persona, redes, run, recargar }) {
   const [red, setRed] = useState(null), [url, setUrl] = useState('');

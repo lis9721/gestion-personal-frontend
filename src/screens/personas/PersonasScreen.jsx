@@ -2,10 +2,10 @@ import { useEffect, useState } from 'react';
 import { personaService } from '../../services/personaService';
 import { redService } from '../../services/redService';
 import { useRun } from '../../hooks/useRun';
-import { Page, H, T } from '../../components/Layout';
-import Msg from '../../components/Msg';
-import Btn from '../../components/Btn';
-import PersonaCard from '../../components/personas/PersonaCard';
+import { Page, H, T } from '../../../components/Layout';
+import Msg from '../../../components/Msg';
+import Btn from '../../../components/Btn';
+import PersonaCard from '../../../components/personas/PersonaCard';
 import PersonaFormScreen from './PersonaFormScreen';
 import PersonaDetalleScreen from './PersonaDetalleScreen';
 

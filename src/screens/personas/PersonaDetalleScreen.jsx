@@ -1,9 +1,9 @@
 import { View } from 'react-native';
-import { Page, H, T } from '../../components/Layout';
-import Msg from '../../components/Msg';
-import Btn from '../../components/Btn';
-import TelefonosSection from '../../components/personas/TelefonosSection';
-import PerfilesSection from '../../components/personas/PerfilesSection';
+import { Page, H, T } from '../../../components/Layout';
+import Msg from '../../../components/Msg';
+import Btn from '../../../components/Btn';
+import TelefonosSection from '../../../components/personas/TelefonosSection';
+import PerfilesSection from '../../../components/personas/PerfilesSection';
 
 export default function PersonaDetalleScreen({ persona, redes, error, run, recargar, volver }) {
   return (

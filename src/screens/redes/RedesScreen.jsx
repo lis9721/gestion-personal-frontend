@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
 import { redService } from '../../services/redService';
 import { useRun } from '../../hooks/useRun';
-import { Page, H, T, Row } from '../../components/Layout';
-import Msg from '../../components/Msg';
-import Card from '../../components/Card';
-import Field from '../../components/Field';
-import Btn from '../../components/Btn';
+import { Page, H, T, Row } from '../../../components/Layout';
+import Msg from '../../../components/Msg';
+import Card from '../../../components/Card';
+import Field from '../../../components/Field';
+import Btn from '../../../components/Btn';
 
 export default function RedesScreen() {
   const [lista, setLista] = useState([]), [id, setId] = useState(null), [conf, setConf] = useState(null);

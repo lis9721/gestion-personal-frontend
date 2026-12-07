@@ -10,7 +10,8 @@
       "bundler": "metro"
     },
     "plugins": [
-      "expo-sharing"
+      "expo-sharing",
+      "expo-router"
     ]
   }
 }
