@@ -21,7 +21,7 @@ Además, `CORS_ORIGIN` de los tres servicios debe permitir el origen de la app w
 
 ## Estructura
 ```
-App.js                      Raíz: proveedor de sesión + navegación
+App.jsx                      Raíz: proveedor de sesión + navegación
 src/
   theme/        colors.js (paleta)
   components/   Btn, Field, Card, Chip, Msg, Layout · personas/ (PersonaCard, TelefonosSection, PerfilesSection)
