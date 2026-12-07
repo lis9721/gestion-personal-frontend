@@ -15,14 +15,14 @@ export default function LoginScreen({ ir, aviso, errorInicial }) {
   const social = (p) => { const u = authService.urlOAuth(p); return Platform.OS === 'web' ? window.location.assign(u) : Linking.openURL(u); };
 
   return (
-    <Page>
-      <H>Iniciar sesión</H>
+    <Page centrar>
+      <H centro>Iniciar sesión</H>
       <Msg err={err || errorInicial} ok={aviso} />
       <Field label="Correo" value={correo} onChangeText={setCorreo} autoCapitalize="none" keyboardType="email-address" />
       <Field label="Contraseña" value={password} onChangeText={setPassword} secureTextEntry />
       <Btn title="Entrar" onPress={() => run(async () => entrar(await authService.login({ correo, password })))} />
-      <Row><Btn k="s" title="Entrar con Google" onPress={() => social('google')} /><Btn k="s" title="Entrar con Facebook" onPress={() => social('facebook')} /></Row>
-      <Row><Btn k="s" title="Crear cuenta" onPress={() => ir('registro')} /><Btn k="s" title="Verificar mi correo" onPress={() => ir('verificar')} /></Row>
+      <Row centro><Btn k="s" title="Entrar con Google" onPress={() => social('google')} /><Btn k="s" title="Entrar con Facebook" onPress={() => social('facebook')} /></Row>
+      <Row centro><Btn k="s" title="Crear cuenta" onPress={() => ir('registro')} /><Btn k="s" title="Verificar mi correo" onPress={() => ir('verificar')} /></Row>
     </Page>
   );
 }
