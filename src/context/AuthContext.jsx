@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { setToken } from '../services/http';
+import { http, setOnUnauthorized, setToken } from '../services/http';
 
 const SESSION_KEY = '@auth_session';
 const AuthContext = createContext(null);
@@ -11,6 +11,8 @@ export function AuthProvider({ children }) {
   const [cargando, setCargando] = useState(true);
 
   useEffect(() => {
+    setOnUnauthorized(() => { salir(); });
+
     (async () => {
       try {
         const raw = await AsyncStorage.getItem(SESSION_KEY);
@@ -19,6 +21,8 @@ export function AuthProvider({ children }) {
           if (saved?.token && saved?.cuenta) {
             setToken(saved.token);
             setCuenta(saved.cuenta);
+            // Si venció, el 401 ejecuta salir(); sin red se conserva la sesión local.
+            http('auth', '/auth/perfil').catch(() => {});
           }
         }
       } finally {

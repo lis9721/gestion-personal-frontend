@@ -1,7 +1,7 @@
 import { Platform } from 'react-native';
 import * as FileSystem from 'expo-file-system/legacy';
 import * as Sharing from 'expo-sharing';
-import { baseDe, getToken, http } from './http';
+import { avisarSesionExpirada, baseDe, getToken, http } from './http';
 
 export const reporteService = {
   personasPdf: () => http('reportes', '/reportes/personas', { blob: true }),
@@ -14,6 +14,10 @@ export const reporteService = {
       destino,
       { headers: { Authorization: `Bearer ${getToken()}` } }
     );
+    if (res.status === 401) {
+      avisarSesionExpirada();
+      throw new Error('Su sesión expiró. Inicie sesión de nuevo');
+    }
     if (res.status !== 200) {
       throw new Error(`No se pudo generar el PDF (código ${res.status})`);
     }
