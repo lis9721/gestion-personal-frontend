@@ -57,6 +57,18 @@ test('http.js excludes JWT for comida service and reads API error message', asyn
   }
 });
 
+test('comida service uses the public API when no deployment URL is configured', async () => {
+  const previous = process.env.EXPO_PUBLIC_COMIDA_URL;
+  delete process.env.EXPO_PUBLIC_COMIDA_URL;
+  try {
+    const { baseDe } = await import('../src/services/http.js?comida-default');
+    assert.equal(baseDe('comida'), 'https://api-food-delivery-awug.onrender.com');
+  } finally {
+    if (previous === undefined) delete process.env.EXPO_PUBLIC_COMIDA_URL;
+    else process.env.EXPO_PUBLIC_COMIDA_URL = previous;
+  }
+});
+
 test('authService builds OAuth URL with PKCE challenge and exchanges code with verifier', async () => {
   process.env.EXPO_PUBLIC_AUTH_URL = 'https://auth.example.com';
   const { authService } = await import('../src/services/authService.js');

@@ -1,9 +1,10 @@
 // Cliente HTTP común. Las variables EXPO_PUBLIC_* se escriben literales para que Expo las incruste.
+const COMIDA_API_PUBLICA = 'https://api-food-delivery-awug.onrender.com';
 const BASES = {
   auth: process.env.EXPO_PUBLIC_AUTH_URL,
   gestion: process.env.EXPO_PUBLIC_GESTION_URL,
   reportes: process.env.EXPO_PUBLIC_REPORTES_URL,
-  comida: process.env.EXPO_PUBLIC_COMIDA_URL // API Food Delivery (Node + MongoDB): consulta pública
+  comida: process.env.EXPO_PUBLIC_COMIDA_URL || COMIDA_API_PUBLICA // API Food Delivery (Node + MongoDB): consulta pública
 };
 const SIN_TOKEN = ['comida']; // servicios ajenos al backend de personal: no reciben el JWT de la sesión
 let token = null; // el JWT vive solo en memoria
@@ -12,7 +13,7 @@ export const getToken = () => token;
 export const baseDe = (servicio) => BASES[servicio];
 
 export async function http(servicio, ruta, { method = 'GET', body, blob } = {}) {
-  if (!BASES[servicio]) throw new Error(`Falta la dirección del servicio "${servicio}" en el archivo .env (y reiniciar con: npx expo start -c)`);
+  if (!BASES[servicio]) throw new Error(`Falta la dirección del servicio "${servicio}". Configure EXPO_PUBLIC_${servicio.toUpperCase()}_URL en .env o en el entorno de despliegue y reconstruya.`);
   const res = await fetch(`${BASES[servicio]}/api${ruta}`, {
     method,
     headers: { ...(body ? { 'Content-Type': 'application/json' } : {}), ...(token && !SIN_TOKEN.includes(servicio) ? { Authorization: `Bearer ${token}` } : {}) },

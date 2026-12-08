@@ -8,6 +8,9 @@ Consume los tres microservicios del backend (autenticación, gestión y reportes
 3. Inicia los tres servicios, la API Food Delivery (puerto 3004) y ejecuta `npx expo start --web` (o `npx expo start` para el móvil).
 4. Ejecuta `npm test` para correr las pruebas del frontend.
 
+## Despliegue
+En Vercel, configura `EXPO_PUBLIC_AUTH_URL`, `EXPO_PUBLIC_GESTION_URL` y `EXPO_PUBLIC_REPORTES_URL` con las direcciones públicas de los servicios y vuelve a desplegar. La API de comida usa `https://api-food-delivery-awug.onrender.com` por defecto; puedes reemplazarla con `EXPO_PUBLIC_COMIDA_URL`.
+
 ## Qué incluye
 - **Autenticación**: registro, verificación con código, reenvío, login, Google y Facebook (canje del código en `POST /api/auth/oauth/token`).
 - **Personas**: listar, crear, editar y eliminar; teléfonos y perfiles sociales por persona.
