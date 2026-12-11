@@ -22,7 +22,7 @@ test('appStart folder structure exists (app/, components/, src/)', () => {
     'app/(tabs)/index.js',
     'app/(tabs)/redes.js',
     'app/(tabs)/reportes.js',
-    'app/(tabs)/comida.js',
+    'app/(tabs)/catalogo.js',
     'components/ui/icons.jsx',
     'src/context/AuthContext.jsx',
     'src/utils/pkce.js',
@@ -32,40 +32,28 @@ test('appStart folder structure exists (app/, components/, src/)', () => {
   }
 });
 
-test('http.js excludes JWT for comida service and reads API error message', async () => {
+test('http.js sends JWT when token is set and omits it when cleared', async () => {
   process.env.EXPO_PUBLIC_AUTH_URL = 'https://auth.example.com';
-  process.env.EXPO_PUBLIC_COMIDA_URL = 'http://localhost:3004';
   const { http, setToken } = await import('../src/services/http.js');
 
   let capturedAuthHeader;
   const origFetch = globalThis.fetch;
   globalThis.fetch = async (_url, opts) => {
     capturedAuthHeader = opts.headers.Authorization;
-    return { ok: true, json: async () => ({ data: [{ _id: '1', name: 'Colombia' }] }) };
+    return { ok: true, json: async () => ({ ok: true }) };
   };
 
   try {
-    setToken('secret-jwt-token');
-    await http('comida', '/countries');
+    setToken(null);
+    await http('auth', '/auth/login', { method: 'POST', body: { correo: 'a@b.com' } });
     assert.equal(capturedAuthHeader, undefined);
 
+    setToken('secret-jwt-token');
     await http('auth', '/auth/perfil');
     assert.equal(capturedAuthHeader, 'Bearer secret-jwt-token');
   } finally {
     setToken(null);
     globalThis.fetch = origFetch;
-  }
-});
-
-test('comida service uses the public API when no deployment URL is configured', async () => {
-  const previous = process.env.EXPO_PUBLIC_COMIDA_URL;
-  delete process.env.EXPO_PUBLIC_COMIDA_URL;
-  try {
-    const { baseDe } = await import('../src/services/http.js?comida-default');
-    assert.equal(baseDe('comida'), 'https://api-food-delivery-awug.onrender.com');
-  } finally {
-    if (previous === undefined) delete process.env.EXPO_PUBLIC_COMIDA_URL;
-    else process.env.EXPO_PUBLIC_COMIDA_URL = previous;
   }
 });
 

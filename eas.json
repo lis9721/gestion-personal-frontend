@@ -1,0 +1,19 @@
+{
+  "cli": {
+    "version": ">= 16.0.0",
+    "appVersionSource": "local"
+  },
+  "build": {
+    "apk": {
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      },
+      "env": {
+        "EXPO_PUBLIC_AUTH_URL": "https://srv-autenticacion-5hbt.onrender.com",
+        "EXPO_PUBLIC_GESTION_URL": "https://srv-gestion-dhws.onrender.com",
+        "EXPO_PUBLIC_REPORTES_URL": "https://srv-reportes-wsfa.onrender.com"
+      }
+    }
+  }
+}

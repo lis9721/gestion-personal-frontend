@@ -12,6 +12,9 @@
     "plugins": [
       "expo-sharing",
       "expo-router"
-    ]
+    ],
+    "android": {
+      "package": "com.gestionpersonal.app"
+    }
   }
 }

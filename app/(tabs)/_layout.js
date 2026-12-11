@@ -2,7 +2,7 @@ import { Pressable, Text, View } from 'react-native';
 import { Tabs } from 'expo-router';
 import { useAuth } from '../../src/context/AuthContext';
 import { C } from '../../src/theme/colors';
-import { IconComida, IconLogout, IconPersonas, IconRedes, IconReportes } from '../../components/ui/icons';
+import { IconCatalogo, IconLogout, IconPersonas, IconRedes, IconReportes } from '../../components/ui/icons';
 
 export default function TabsLayout() {
   const { cuenta, salir } = useAuth();
@@ -64,10 +64,10 @@ export default function TabsLayout() {
         }}
       />
       <Tabs.Screen
-        name="comida"
+        name="catalogo"
         options={{
-          title: 'Menú',
-          tabBarIcon: ({ color, size }) => <IconComida color={color} size={size} />,
+          title: 'Mi catálogo',
+          tabBarIcon: ({ color, size }) => <IconCatalogo color={color} size={size} />,
         }}
       />
     </Tabs>
