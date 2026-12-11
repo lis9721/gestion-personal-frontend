@@ -39,7 +39,6 @@ export default function LoginScreen({ errorInicial }) {
         <Btn title="Entrar" onPress={() => run(async () => entrar(await authService.login({ correo, password })))} />
         <Row centro>
           <Btn k="s" title="Entrar con Google" onPress={() => social('google')} />
-          <Btn k="s" title="Entrar con Facebook" onPress={() => social('facebook')} />
         </Row>
         <Row centro>
           <Btn k="s" title="Crear cuenta" onPress={() => router.push('/(auth)/registro')} />

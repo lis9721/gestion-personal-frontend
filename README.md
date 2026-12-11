@@ -12,7 +12,7 @@ Consume los tres microservicios del backend (autenticación, gestión y reportes
 En Vercel, configura `EXPO_PUBLIC_AUTH_URL`, `EXPO_PUBLIC_GESTION_URL` y `EXPO_PUBLIC_REPORTES_URL` con las direcciones públicas de los servicios y vuelve a desplegar.
 
 ## Qué incluye
-- **Autenticación**: registro, verificación con código, reenvío, login, Google y Facebook (canje del código en `POST /api/auth/oauth/token`).
+- **Autenticación**: registro, verificación con código, reenvío, login y Google (canje del código en `POST /api/auth/oauth/token`).
 - **Personas**: listar, crear, editar y eliminar; teléfonos y perfiles sociales por persona.
 - **Redes sociales**: crear, editar y eliminar (muestra el 409 si tiene perfiles).
 - **Reporte**: descarga del PDF (versión web).

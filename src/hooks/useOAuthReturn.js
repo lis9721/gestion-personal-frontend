@@ -3,7 +3,7 @@ import { Linking, Platform } from 'react-native';
 import { authService } from '../services/authService';
 import { consumePkceVerifier } from '../utils/pkce';
 
-// Google/Facebook regresan a la app con ?codigo=... (un solo uso, sin token en la URL)
+// Google regresa a la app con ?codigo=... (un solo uso, sin token en la URL)
 export function useOAuthReturn(onToken, onError) {
   useEffect(() => {
     const leer = async (url) => {
